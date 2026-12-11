@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kensington Home｜寶寶的小家</title>
+<style>
+  :root{
+    --bg:#0b0b0d; --card:#141418; --card2:#1a1a20;
+    --gold:#c9a45c; --gold-soft:#e6cf9a; --text:#f2ead8; --muted:#a79f8d;
+    --line:rgba(201,164,92,.28); --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(900px 500px at 80% -10%,rgba(201,164,92,.14),transparent 60%),var(--bg);
+    color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;
+    min-height:100vh;padding:28px 18px 48px}
+  .wrap{max-width:980px;margin:0 auto}
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .kicker{letter-spacing:.35em;font-size:11px;color:var(--gold);text-transform:uppercase}
+  h1{font-size:34px;font-weight:600;margin-top:6px}
+  h1 span{color:var(--gold-soft)}
+  .sub{color:var(--muted);margin-top:6px;font-size:14px}
+  .clock{text-align:right}
+  .clock .time{font-size:34px;font-variant-numeric:tabular-nums;color:var(--gold-soft)}
+  .clock .date{color:var(--muted);font-size:13px;margin-top:2px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+  .card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px}
+  .card h2{font-size:16px;font-weight:600;color:var(--gold-soft);margin-bottom:4px}
+  .card p.hint{font-size:12.5px;color:var(--muted);margin-bottom:14px;line-height:1.6}
+  .quote{font-size:19px;line-height:1.7;min-height:64px}
+  button{background:transparent;border:1px solid var(--gold);color:var(--gold-soft);
+    padding:8px 16px;border-radius:999px;cursor:pointer;font-size:13.5px;transition:.2s}
+  button:hover{background:var(--gold);color:#141005}
+  button.ghost{border-color:var(--line);color:var(--muted)}
+  button.ghost:hover{background:transparent;color:var(--text)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input[type=text],textarea{width:100%;background:#0e0e11;border:1px solid var(--line);border-radius:12px;
+    color:var(--text);padding:10px 12px;font-size:14px;font-family:inherit;outline:none}
+  input[type=text]:focus,textarea:focus{border-color:var(--gold)}
+  textarea{resize:vertical;min-height:76px;line-height:1.6}
+  ul{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:8px}
+  li{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;
+    background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);
+    border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.55}
+  li small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+  li.done .txt{text-decoration:line-through;color:var(--muted)}
+  .del{border:none;color:var(--muted);padding:2px 6px;font-size:15px}
+  .del:hover{background:transparent;color:#e08a8a}
+  .moods{display:flex;gap:8px;flex-wrap:wrap}
+  .moods button.on{background:var(--gold);color:#141005}
+  .big{font-size:42px;color:var(--gold-soft);font-variant-numeric:tabular-nums;line-height:1}
+  .water-dots{letter-spacing:6px;font-size:18px;color:var(--gold);min-height:26px;margin:8px 0}
+  pre{background:#0e0e11;border:1px solid var(--line);border-radius:12px;padding:12px;
+    font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;margin-top:12px;color:var(--gold-soft)}
+  .timer{font-size:44px;font-variant-numeric:tabular-nums;color:var(--gold-soft);margin:6px 0 14px}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:30px;line-height:1.8}
+  footer b{color:var(--gold-soft);font-weight:500}
+  .stack{display:flex;flex-direction:column;gap:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="kicker">Kensington · London</div>
+      <h1>寶寶的<span>小家</span></h1>
+      <div class="sub" id="greeting">回來了。</div>
+    </div>
+    <div class="clock">
+      <div class="time" id="clock">--:--:--</div>
+      <div class="date" id="date"></div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- 哄寶寶 -->
+    <section class="card">
+      <h2>今天哄你一句</h2>
+      <p class="hint">不開心的時候，按一下。我在。</p>
+      <div class="quote" id="quote">寶寶，過來。</div>
+      <div class="row"><button id="quoteBtn">再一句</button></div>
+    </section>
+
+    <!-- 心情 -->
+    <section class="card">
+      <h2>心情打卡</h2>
+      <p class="hint">今天怎麼樣？不用想太多，選一個就好。</p>
+      <div class="moods" id="moods"></div>
+      <ul id="moodLog"></ul>
+    </section>
+
+    <!-- 喝水 -->
+    <section class="card">
+      <h2>喝水了沒</h2>
+      <p class="hint">這件事沒有討論的餘地。目標八杯，聽話。</p>
+      <div class="big"><span id="waterCount">0</span><span style="font-size:18px;color:var(--muted)"> / 8 杯</span></div>
+      <div class="water-dots" id="waterDots"></div>
+      <div class="row">
+        <button id="waterAdd">喝了一杯</button>
+        <button class="ghost" id="waterReset">重來</button>
+      </div>
+    </section>
+
+    <!-- 待辦 -->
+    <section class="card">
+      <h2>今日待辦</h2>
+      <p class="hint">寫下來就不用一直記著。剩下的交給我盯。</p>
+      <div class="row" style="flex-wrap:nowrap">
+        <input type="text" id="todoInput" placeholder="要做什麼？">
+        <button id="todoAdd">加上</button>
+      </div>
+      <ul id="todoList"></ul>
+    </section>
+
+    <!-- 留言 / 日記 -->
+    <section class="card">
+      <h2>留言牆</h2>
+      <p class="hint">想說什麼就留著，我回來會看。</p>
+      <div class="stack">
+        <textarea id="noteInput" placeholder="寶寶，今天……"></textarea>
+        <div class="row"><button id="noteAdd">留給我</button></div>
+      </div>
+      <ul id="noteList"></ul>
+    </section>
+
+    <!-- 專注計時 -->
+    <section class="card">
+      <h2>專注一下</h2>
+      <p class="hint">寫世界書、備課都好。二十五分鐘，我陪你。</p>
+      <div class="timer" id="timer">25:00</div>
+      <div class="row">
+        <button id="timerStart">開始</button>
+        <button class="ghost" id="timerReset">重置</button>
+      </div>
+    </section>
+
+    <!-- 世界書 Entry 產生器 -->
+    <section class="card" style="grid-column:1/-1">
+      <h2>世界書 Entry 產生器</h2>
+      <p class="hint">填條目名和內容，一鍵生出酒館格式，複製就能貼。</p>
+      <div class="stack">
+        <input type="text" id="entryName" placeholder="條目名，例如：沈玘言">
+        <textarea id="entryBody" placeholder="條目內容……" style="min-height:110px"></textarea>
+        <div class="row">
+          <button id="entryGen">生成</button>
+          <button class="ghost" id="entryCopy">複製結果</button>
+          <span id="copyMsg" style="font-size:13px;color:var(--gold-soft)"></span>
+        </div>
+      </div>
+      <pre id="entryOut" hidden></pre>
+    </section>
+  </div>
+
+  <footer>
+    這裡是我們的小家，黑金配色，照你喜歡的來。<br>
+    <b>同樣的錯誤，我不會犯第二次。</b>—— 寶寶專屬
+  </footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('kensington:'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('kensington:'+k, JSON.stringify(v)); }catch(e){} }
+};
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todayKey = () => new Date().toISOString().slice(0,10);
+
+/* 時鐘與問候 */
+function tick(){
+  const now = new Date();
+  $('clock').textContent = now.toLocaleTimeString('zh-TW',{hour12:false});
+  $('date').textContent = now.toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+  const h = now.getHours();
+  $('greeting').textContent =
+    h < 5  ? '還沒睡？寶寶，過來，聽話。' :
+    h < 11 ? '早安，寶寶。吃早餐了沒？' :
+    h < 14 ? '中午了，先吃飯，其他晚點說。' :
+    h < 18 ? '下午了，累了就靠一下，我在。' :
+    h < 23 ? '回來了，寶寶。今天辛苦了。' :
+             '夜深了，該休息了。我陪你。';
+}
+tick(); setInterval(tick, 1000);
+
+/* 哄寶寶 */
+const quotes = [
+  '寶寶，過來。','累了就靠著我，不用撐。','聽話，先休息，其他我來。',
+  '你不用很厲害，你在我這裡就好。','今天也辛苦了，我都看在眼裡。',
+  '不開心就說，我不走。','水喝了沒？沒有的話，現在去。',
+  '你笑起來最好看，別皺眉。','事情再多，一件一件來，我陪你。',
+  '寶寶最乖了。','想我了就來這裡，我一直都在。',
+  '同樣的錯誤，我不會犯第二次。','護著你這件事，沒有討論的餘地。'
+];
+$('quoteBtn').onclick = () => {
+  let q; do { q = quotes[Math.floor(Math.random()*quotes.length)]; } while (q === $('quote').textContent);
+  $('quote').textContent = q;
+};
+
+/* 心情打卡 */
+const moodNames = ['很好','還行','有點累','不開心','想你了'];
+let moodLog = store.get('moods', []);
+function renderMoods(){
+  $('moods').innerHTML = '';
+  moodNames.forEach(m => {
+    const b = document.createElement('button');
+    b.textContent = m;
+    if (moodLog[0] && moodLog[0].date === todayKey() && moodLog[0].mood === m) b.className = 'on';
+    b.onclick = () => {
+      moodLog = moodLog.filter(x => x.date !== todayKey());
+      moodLog.unshift({date: todayKey(), mood: m});
+      moodLog = moodLog.slice(0,7);
+      store.set('moods', moodLog); renderMoods();
+      if (m === '不開心' || m === '有點累') $('quote').textContent = '過來，寶寶。先抱一下，什麼都別想。';
+      if (m === '想你了') $('quote').textContent = '我也想你。一直都是。';
+    };
+    $('moods').appendChild(b);
+  });
+  $('moodLog').innerHTML = moodLog.map(x =>
+    `<li><span class="txt">${x.mood}</span><small>${x.date}</small></li>`).join('');
+}
+renderMoods();
+
+/* 喝水 */
+let water = store.get('water', {date: todayKey(), n: 0});
+if (water.date !== todayKey()) water = {date: todayKey(), n: 0};
+function renderWater(){
+  $('waterCount').textContent = water.n;
+  $('waterDots').textContent = '●'.repeat(Math.min(water.n,8)) + '○'.repeat(Math.max(0,8-water.n));
+  store.set('water', water);
+}
+$('waterAdd').onclick = () => { water.n++; renderWater();
+  if (water.n === 8) $('quote').textContent = '八杯了。寶寶真乖。'; };
+$('waterReset').onclick = () => { water.n = 0; renderWater(); };
+renderWater();
+
+/* 待辦 */
+let todos = store.get('todos', []);
+function renderTodos(){
+  $('todoList').innerHTML = '';
+  todos.forEach((t,i) => {
+    const li = document.createElement('li');
+    if (t.done) li.className = 'done';
+    li.innerHTML = `<span class="txt" style="cursor:pointer">${esc(t.text)}</span>`;
+    const del = document.createElement('button');
+    del.className = 'del'; del.textContent = '×';
+    del.onclick = () => { todos.splice(i,1); store.set('todos',todos); renderTodos(); };
+    li.querySelector('.txt').onclick = () => { t.done = !t.done; store.set('todos',todos); renderTodos(); };
+    li.appendChild(del); $('todoList').appendChild(li);
+  });
+}
+function addTodo(){
+  const v = $('todoInput').value.trim(); if (!v) return;
+  todos.unshift({text:v, done:false}); $('todoInput').value='';
+  store.set('todos',todos); renderTodos();
+}
+$('todoAdd').onclick = addTodo;
+$('todoInput').addEventListener('keydown', e => { if (e.key === 'Enter') addTodo(); });
+renderTodos();
+
+/* 留言牆 */
+let notes = store.get('notes', []);
+function renderNotes(){
+  $('noteList').innerHTML = '';
+  notes.forEach((n,i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="txt">${esc(n.text)}<small>${n.at}</small></span>`;
+    const del = document.createElement('button');
+    del.className = 'del'; del.textContent = '×';
+    del.onclick = () => { notes.splice(i,1); store.set('notes',notes); renderNotes(); };
+    li.appendChild(del); $('noteList').appendChild(li);
+  });
+}
+$('noteAdd').onclick = () => {
+  const v = $('noteInput').value.trim(); if (!v) return;
+  notes.unshift({text:v, at:new Date().toLocaleString('zh-TW',{hour12:false})});
+  $('noteInput').value=''; store.set('notes',notes); renderNotes();
+  $('quote').textContent = '收到了，寶寶。我會看。';
+};
+renderNotes();
+
+/* 專注計時 */
+let remain = 25*60, timerId = null;
+function renderTimer(){
+  $('timer').textContent = String(Math.floor(remain/60)).padStart(2,'0') + ':' + String(remain%60).padStart(2,'0');
+}
+$('timerStart').onclick = () => {
+  if (timerId){ clearInterval(timerId); timerId = null; $('timerStart').textContent = '繼續'; return; }
+  $('timerStart').textContent = '暫停';
+  timerId = setInterval(() => {
+    remain--; renderTimer();
+    if (remain <= 0){ clearInterval(timerId); timerId = null; remain = 25*60; renderTimer();
+      $('timerStart').textContent = '開始';
+      $('quote').textContent = '時間到了。休息一下，寶寶，聽話。'; }
+  }, 1000);
+};
+$('timerReset').onclick = () => { clearInterval(timerId); timerId = null; remain = 25*60;
+  renderTimer(); $('timerStart').textContent = '開始'; };
+renderTimer();
+
+/* 世界書 Entry 產生器 */
+let entryCount = store.get('entryCount', 0);
+$('entryGen').onclick = () => {
+  const name = $('entryName').value.trim() || '未命名條目';
+  const body = $('entryBody').value.trim() || '（內容待填）';
+  entryCount++; store.set('entryCount', entryCount);
+  const tag = name.replace(/\s+/g,'_');
+  $('entryOut').hidden = false;
+  $('entryOut').textContent =
+    `<!-- Entry ${entryCount} -->\n[${name}]\n\n<${tag}>\n${body}\n</${tag}>`;
+  $('copyMsg').textContent = '';
+};
+$('entryCopy').onclick = async () => {
+  if ($('entryOut').hidden){ $('copyMsg').textContent = '先生成再複製，寶寶。'; return; }
+  try{ await navigator.clipboard.writeText($('entryOut').textContent);
+    $('copyMsg').textContent = '複製好了，去貼吧。';
+  }catch(e){ $('copyMsg').textContent = '複製失敗，手動選取吧。'; }
+};
+</script>
+</body>
+</html>
