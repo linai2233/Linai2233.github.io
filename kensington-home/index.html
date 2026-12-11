@@ -90,11 +90,11 @@
   .fireplace .glow{position:absolute;left:-45%;right:-45%;bottom:-12%;height:75%;
     background:radial-gradient(ellipse at 50% 80%,rgba(255,150,50,.34),transparent 65%);pointer-events:none}
   /* 書桌 */
-  .deskback{position:absolute;left:3%;bottom:23%;width:21%;height:30%;z-index:2}
-  .deskback .chair{position:absolute;left:34%;bottom:0;width:38%;height:88%;
+  .deskback{position:absolute;left:9.5%;bottom:17%;width:8.5%;height:31%;z-index:2}
+  .deskback .chair{position:absolute;left:0;bottom:0;width:100%;height:100%;
     background:linear-gradient(180deg,#232329,#151519);border-radius:46% 46% 8px 8px/30% 30% 8px 8px;
     box-shadow:inset 0 0 0 3px #0d0d10}
-  .lamp{position:absolute;left:2%;bottom:52%;width:17%;height:48%;z-index:3}
+  .lamp{position:absolute;left:2.5%;bottom:27%;width:6.5%;height:27%;z-index:3}
   .lamp::before{content:"";position:absolute;left:8%;right:8%;top:0;height:52%;
     background:linear-gradient(180deg,#f0d9a0,#d9b878);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);
     filter:drop-shadow(0 0 16px rgba(255,205,120,.75))}
@@ -102,7 +102,7 @@
   .deskfront{position:absolute;left:2.5%;bottom:10.5%;width:22.5%;height:17%;z-index:7;
     background:linear-gradient(180deg,#5a3a1c 0 16%,#3c2611 17% 100%);border-radius:5px;
     box-shadow:0 8px 16px rgba(0,0,0,.45)}
-  .laptop{position:absolute;left:40%;bottom:15%;width:37%;height:62%;z-index:8}
+  .laptop{position:absolute;left:11%;bottom:26.5%;width:9.5%;height:19%;z-index:8}
   .laptop .screen{position:absolute;inset:0 0 16% 0;background:#10161d;border:3px solid #05070a;
     border-radius:5px;overflow:hidden}
   .laptop .screen i{display:block;height:7%;margin:9% 10% 0;background:#7fa6c9;border-radius:2px;opacity:.85}
@@ -111,7 +111,7 @@
   .laptop .screen i:nth-child(4){width:48%;background:#8fb996}
   .laptop .base{position:absolute;left:-7%;right:-7%;bottom:0;height:17%;
     background:linear-gradient(180deg,#3a3a41,#1d1d22);border-radius:3px;transform:perspective(60px) rotateX(38deg)}
-  .papers{position:absolute;left:9%;bottom:14.5%;width:15%;height:9%;z-index:8;
+  .papers{position:absolute;left:4%;bottom:26%;width:6%;height:4.5%;z-index:8;
     background:repeating-linear-gradient(180deg,#e8e0cc 0 4px,#cfc4a8 4px 5px);
     transform:rotate(-4deg);border-radius:2px;box-shadow:0 3px 7px rgba(0,0,0,.4)}
   /* 扶手椅與茶几 */
@@ -197,16 +197,24 @@
   .scene .status i{width:8px;height:8px;border-radius:50%;background:var(--gold);
     box-shadow:0 0 10px var(--gold);animation:pulse 2s infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-  .scene .acts{position:absolute;left:12px;right:12px;bottom:10px;z-index:10;
-    display:flex;gap:7px;flex-wrap:wrap}
-  .scene .acts button{background:rgba(10,10,13,.66);backdrop-filter:blur(6px);padding:7px 13px;font-size:13px}
+  .scene .acts{position:relative;z-index:10;display:flex;gap:7px;flex-wrap:wrap;
+    padding:11px 12px;background:#100c08;border-top:1px solid var(--line)}
+  .scene .acts button{background:rgba(255,255,255,.03);padding:7px 13px;font-size:13px}
   .scene .acts button.on{background:var(--gold);color:#141005}
   @media (max-width:560px){
-    .room{aspect-ratio:4/3.4}
+    .room{aspect-ratio:16/11.5}
     #theo{height:47%}
     #theo .bubble{max-width:150px;font-size:12.5px}
     .scene .acts button{padding:6px 10px;font-size:12px}
   }
+
+  #theo.bubble-left .bubble{transform:translate(-86%,6px)}
+  #theo.bubble-left .bubble.show{transform:translate(-86%,0)}
+  #theo.bubble-right .bubble{transform:translate(-14%,6px)}
+  #theo.bubble-right .bubble.show{transform:translate(-14%,0)}
+  #theo.act-sleep .body{transform:rotate(76deg) translateY(10%) scale(.88)}
+  @keyframes sleepbreathe{0%,100%{transform:rotate(76deg) translateY(10%) scale(.88)}
+    50%{transform:rotate(76deg) translateY(10%) scale(.895)}}
 
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
   .card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);
@@ -281,7 +289,7 @@
       <div class="window" id="roomWindow"><div class="stars"></div><div class="moon"></div><div class="hills"></div></div>
       <div class="shelf"><i></i><i></i><i></i></div>
       <div class="fireplace"><div class="glow"></div><div class="firebox"><div class="flame"></div><div class="flame f2"></div></div></div>
-      <div class="deskback"><div class="chair"></div><div class="lamp"></div></div>
+      <div class="deskback"><div class="chair"></div></div><div class="lamp"></div>
       <div class="armchair"></div>
       <div class="bedback"><div class="head"></div><div class="pillow"></div></div>
       <div class="rug"></div>
@@ -304,14 +312,14 @@
       <div class="bedfront"></div>
 
       <div class="status"><i></i><span id="sceneStatus">在小屋裡</span></div>
-      <div class="acts" id="sceneActs">
+    </div>
+    <div class="acts" id="sceneActs">
         <button data-act="auto" class="on">隨他自由</button>
         <button data-act="work">處理公務</button>
         <button data-act="tea">喝茶看書</button>
         <button data-act="wait">等你回家</button>
         <button data-act="stroll">散步</button>
-        <button data-act="sleep">睡覺</button>
-      </div>
+      <button data-act="sleep">睡覺</button>
     </div>
   </section>
 
@@ -581,7 +589,7 @@ $('entryCopy').onclick = async () => {
     stroll:{x:34, bottom:10, status:'在屋裡散步', go:'走一走，想想你。', lines:[
       '嗯？我在想你。','窗外月亮不錯，但沒你好看。',
       '走一走，等等再陪你。','寶寶，你看，我在家裡等你。']},
-    sleep:{x:88, bottom:21, status:'睡著了', go:'有點睏了，我去睡一下。', lines:[
+    sleep:{x:84, bottom:23, status:'睡著了', go:'有點睏了，我去睡一下。', lines:[
       '嗯……寶寶……別走……','（睡得很沉）',
       '……再睡五分鐘，就起來陪你……','（往你這邊靠了靠）']}
   };
@@ -617,6 +625,8 @@ $('entryCopy').onclick = async () => {
     const dx = targetX - curX;
     const dur = Math.max(900, Math.min(3400, Math.abs(dx) * 62));
     theo.className = '';
+    theo.classList.toggle('bubble-left', targetX > 68);
+    theo.classList.toggle('bubble-right', targetX < 26);
     theo.classList.toggle('flip', dx < -1);
     theo.classList.add('walking');
     walking = true;
