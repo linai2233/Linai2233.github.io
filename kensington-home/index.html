@@ -154,11 +154,11 @@
   #theo.flip .rig{transform:scaleX(-1)}
   #theo .part{position:absolute;inset:0;background-image:var(--theo);background-size:100% 100%;background-repeat:no-repeat}
   .part-head{clip-path:inset(0 0 46% 0);transform-origin:50% 52%;animation:lookaround 7s ease-in-out infinite}
-  .part-torso{clip-path:inset(49% 24% 23% 24%)}
-  .part-arm-l{clip-path:inset(52% 64% 21% 14%);transform-origin:31% 55%}
-  .part-arm-r{clip-path:inset(52% 14% 21% 64%);transform-origin:69% 55%}
-  .part-leg-l{clip-path:inset(73% 50% 0 27%);transform-origin:41% 75%}
-  .part-leg-r{clip-path:inset(73% 27% 0 50%);transform-origin:59% 75%}
+  .part-torso{clip-path:inset(49% 33% 25% 33%)}
+  .part-arm-l{clip-path:inset(53% 66% 20% 16%);transform-origin:30% 56%}
+  .part-arm-r{clip-path:inset(53% 16% 20% 66%);transform-origin:70% 56%}
+  .part-leg-l{clip-path:inset(77% 50% 0 29%);transform-origin:41% 78%}
+  .part-leg-r{clip-path:inset(77% 29% 0 50%);transform-origin:59% 78%}
   @keyframes lookaround{0%,100%{transform:rotate(0) translateX(0)}
     22%{transform:rotate(-2.6deg) translateX(-1.2%)}
     48%{transform:rotate(0) translateY(.7%)}
@@ -174,27 +174,27 @@
   #theo.walking .part-arm-l{animation:swingB .38s ease-in-out infinite}
   #theo.walking .part-arm-r{animation:swingA .38s ease-in-out infinite}
   #theo.walking .part-head{animation:walkhead .38s ease-in-out infinite}
-  @keyframes stepA{0%,100%{transform:rotate(13deg)}50%{transform:rotate(-13deg)}}
-  @keyframes stepB{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(13deg)}}
-  @keyframes swingA{0%,100%{transform:rotate(11deg)}50%{transform:rotate(-11deg)}}
-  @keyframes swingB{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(11deg)}}
+  @keyframes stepA{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-8deg)}}
+  @keyframes stepB{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+  @keyframes swingA{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-6deg)}}
+  @keyframes swingB{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
   @keyframes walkhead{0%,100%{transform:rotate(-1.8deg) translateY(0)}50%{transform:rotate(1.8deg) translateY(-.8%)}}
   /* 處理公務：打字 */
   #theo.act-work .part-arm-l{animation:typeA .34s ease-in-out infinite}
   #theo.act-work .part-arm-r{animation:typeB .34s ease-in-out infinite}
   #theo.act-work .part-head{animation:nod 2.6s ease-in-out infinite}
-  @keyframes typeA{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(-31deg)}}
-  @keyframes typeB{0%,100%{transform:rotate(31deg)}50%{transform:rotate(24deg)}}
+  @keyframes typeA{0%,100%{transform:rotate(-15deg)}50%{transform:rotate(-20deg)}}
+  @keyframes typeB{0%,100%{transform:rotate(20deg)}50%{transform:rotate(15deg)}}
   @keyframes nod{0%,100%{transform:rotate(2deg) translateY(.6%)}50%{transform:rotate(4.5deg) translateY(1.2%)}}
   /* 喝茶看書：低頭看書，手捧著書 */
-  #theo.act-tea .part-arm-l{transform:rotate(-16deg)}
-  #theo.act-tea .part-arm-r{transform:rotate(16deg)}
+  #theo.act-tea .part-arm-l{transform:rotate(-10deg)}
+  #theo.act-tea .part-arm-r{transform:rotate(10deg)}
   #theo.act-tea .part-head{animation:readhead 5s ease-in-out infinite}
   @keyframes readhead{0%,100%{transform:rotate(3.5deg) translateY(1%)}
     50%{transform:rotate(5.5deg) translateY(1.5%) translateX(.8%)}}
   /* 等你：偶爾舉杯喝一口 */
   #theo.act-wait .part-arm-r{animation:sip 6s ease-in-out infinite}
-  @keyframes sip{0%,68%,100%{transform:rotate(-4deg)}80%,90%{transform:rotate(54deg)}}
+  @keyframes sip{0%,68%,100%{transform:rotate(-4deg)}80%,90%{transform:rotate(38deg)}}
   /* 睡覺：眼睛閉著，不眨 */
   #theo.act-sleep .lid{animation:none;transform:scaleY(1)}
   #theo.act-sleep .part-head{animation:none}
@@ -263,7 +263,7 @@
 
   #theo.act-wait .prop-cup{animation:cupsip 6s ease-in-out infinite}
   @keyframes cupsip{0%,68%,100%{transform:translate(0,0) rotate(0)}
-    80%,90%{transform:translate(-118%,-235%) rotate(-14deg)}}
+    80%,90%{transform:translate(-95%,-185%) rotate(-10deg)}}
 
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
   .card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);
